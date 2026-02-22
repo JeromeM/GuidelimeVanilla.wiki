@@ -64,6 +64,63 @@
 - **Skill progress bar**: green bar showing skill level progress toward requirements
 - **Flight**: auto-take flights on matching steps, discover flight paths
 
+## In-Game Guide Editor
+
+Create, edit, and manage guides directly in-game without restarting. Open with `/glv editor`.
+
+### Layout
+
+- **Three-panel view**: Source editor (left), Syntax highlighting (middle), Live guide preview (right)
+- **Per-line editing**: each line is a separate edit box with full keyboard navigation (Enter to create new line, Backspace to merge with previous, Up/Down arrows)
+- **Live preview**: real-time rendering matching how the guide actually looks in-game, with step colors, icons, and text formatting
+
+### Metadata Form
+
+Styled section panels at the top of the editor:
+
+- **Guide Info**: name, level range (min-max), description
+- **Faction & Races**: faction dropdown (Alliance/Horde/Both) + race checkboxes
+- **Next Guide**: text field + 3-level cascading browse dropdown (Pack > Level Range > Guide)
+
+### Tag Toolbar
+
+One-click buttons for every tag type, organized by category:
+
+| Group | Buttons | Description |
+|-------|---------|-------------|
+| Step | **+STEP** | Insert empty line (step separator) |
+| Quests | **QA**, **QC**, **QT** | Opens quest selection from your current log |
+| Navigation | **G:Pos**, **TAR** | G:Pos inserts your current map coordinates; TAR searches NPCs by name |
+| Items | **CI**, **UI** | Item ID input popup |
+| Travel | **H**, **S**, **P**, **F** | Hearthstone, bind, flight path, fly |
+| Training | **T**, **LE**, **SK** | LE searches spells by name; SK opens skill level input |
+| Modifiers | **XP**, **A**, **O**, **OC** | XP/level requirement, class/race filter, ongoing, optional |
+| Quick | **LastQ** | Inserts the last accepted quest as `[QA id]` |
+
+### Save & Load
+
+- **Save**: builds full guide text from metadata + body, registers guide immediately (playable without restart)
+- **Load**: dropdown of all saved custom guides
+- **Delete**: with confirmation dialog
+- **Import**: browse any loaded guide pack (3-level dropdown: Pack > Level Range > Guide) and pull its text into the editor
+
+### Storage
+
+- **Account-wide**: custom guides are saved globally via `SavedVariables` and shared across all characters
+- **Automatic migration**: existing per-character guides are migrated to global storage on first load
+- **Persistent**: guides survive `/reload` and are re-registered automatically on login
+
+### Color Codes
+
+Guide text supports WoW color escape sequences:
+
+```
+|cFFff0000This text is red|r and this is normal
+|cFF00ff00Green text|r for emphasis
+```
+
+Color codes are preserved through the editor pipeline and render in both the preview panel and the actual loaded guide.
+
 ## Slash Commands
 
 | Command | Description |
@@ -71,4 +128,5 @@
 | `/glv show` | Show the guide window |
 | `/glv hide` | Hide the guide window |
 | `/glv settings` | Open settings panel |
+| `/glv editor` | Open the in-game guide editor |
 | `/glvminimap` | Toggle minimap button visibility |

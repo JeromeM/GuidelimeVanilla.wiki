@@ -36,6 +36,7 @@ Install a guide pack addon, then select it in **Settings > Guides** and click **
 | `/glv show` | Show the guide window |
 | `/glv hide` | Hide the guide window |
 | `/glv settings` | Open settings panel |
+| `/glv editor` | Open the in-game guide editor |
 
 ## Screenshots
 
@@ -47,6 +48,9 @@ Install a guide pack addon, then select it in **Settings > Guides** and click **
 
 ### Navigation Arrow
 ![Arrow](https://raw.githubusercontent.com/JeromeM/GuidelimeVanilla/master/Assets/images/screen3.png) ![Hearthstone](https://raw.githubusercontent.com/JeromeM/GuidelimeVanilla/master/Assets/images/screen3b.png) ![Next Guide](https://raw.githubusercontent.com/JeromeM/GuidelimeVanilla/master/Assets/images/screen3c.png)
+
+### Guide Editor
+![Editor](https://raw.githubusercontent.com/JeromeM/GuidelimeVanilla/master/Assets/images/editor.png)
 
 ## Wiki Pages
 
