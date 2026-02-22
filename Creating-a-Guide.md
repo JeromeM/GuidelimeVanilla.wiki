@@ -1,6 +1,47 @@
 # Creating a Guide
 
-This tutorial walks you through creating a complete guide pack for GuidelimeVanilla.
+There are two ways to create guides for GuidelimeVanilla:
+
+1. **In-game Editor** — create and test guides directly in WoW with live preview (recommended for getting started)
+2. **Lua Guide Pack** — write guides as a standalone addon for distribution
+
+## In-Game Guide Editor
+
+The fastest way to create a guide. Open it with `/glv editor`.
+
+### How It Works
+
+1. Fill in the **metadata** at the top: guide name, level range, description, faction, races, next guide
+2. Write your guide steps in the **Source panel** — one step per line, using tags like `[QA 123]`, `[G 50,50 Zone]`, etc.
+3. The **Syntax panel** shows color-coded tags and the **Live Preview** shows how the guide will look in-game
+4. Click **Save** — the guide is registered immediately and can be loaded from the guide dropdown
+
+### Tag Toolbar
+
+The toolbar provides one-click buttons for all tag types:
+
+- **G:Pos** — inserts your current map position as a `[G x,y Zone]` tag
+- **TAR** — search NPCs by name and insert `[TAR id]`
+- **LE** — search spells by name and insert `[LE SP id]`
+- **LastQ** — inserts the last quest you accepted as `[QA id]`
+- All other tags (**QA**, **QC**, **QT**, **CI**, **UI**, **H**, **S**, **P**, **SK**, **XP**, etc.) have dedicated buttons
+
+### Tips
+
+- Guides created in the editor are **account-wide** — all your characters can see and load them
+- Use the **Import** button to load an existing guide from any installed guide pack, modify it, and save as your own
+- You can use WoW color codes in your text: `|cFFff0000red text|r`
+- The editor saves to `SavedVariables`, so guides persist across `/reload` and game restarts
+
+### Exporting to a Guide Pack
+
+Once your guide is ready, you can export it as a standalone addon using the export tool. See [Exporting Custom Guides](#exporting-custom-guides) below.
+
+---
+
+## Lua Guide Pack (for distribution)
+
+If you want to share your guides with others, create a guide pack addon. This is a separate WoW addon that registers guides with GuidelimeVanilla.
 
 ## Guide Pack Structure
 
@@ -307,3 +348,53 @@ GLV:RegisterGuide([[
 - **Editing existing `.lua` files**: use `/reload` in-game to apply changes
 - **Adding new `.lua` files or modifying `.toc`**: requires a **full game restart**
 - **Debug mode**: set `GLV.Debug = true` in `Core.lua` for verbose logging
+- **In-game editor**: changes are instant — save and load without restarting
+
+## Exporting Custom Guides
+
+> **⚠️ Beta** — This tool is functional but still experimental. Output may need manual adjustments.
+
+The `Tools/export-guides.lua` script reads your custom guides from SavedVariables and generates a complete guide pack addon ready to install.
+
+### Requirements
+
+- **Lua 5.1+** installed on your system (any standard Lua interpreter)
+- WoW must have been closed at least once after saving guides (so SavedVariables are written to disk)
+
+### Usage
+
+Run from your WoW installation directory:
+
+```bash
+lua Tools/export-guides.lua <account> <server> <character> [output_dir] [pack_name]
+```
+
+### Examples
+
+```bash
+# Basic export (outputs to current directory as "MyCustomGuides")
+lua Tools/export-guides.lua MYACCOUNT Turtle MyChar
+
+# Custom output directory and pack name
+lua Tools/export-guides.lua MYACCOUNT Turtle MyChar ./output MyGuides
+```
+
+### What It Generates
+
+```
+MyCustomGuides/
+├── MyCustomGuides.toc
+├── init.lua
+└── guides/
+    ├── Guide_Name_1.lua
+    ├── Guide_Name_2.lua
+    └── ...
+```
+
+The generated addon is ready to install — copy the folder to `Interface/AddOns/`, restart WoW, and select the pack in **Settings > Guides**.
+
+### Limitations
+
+- The script reads from per-character SavedVariables (`GuidelimeVanillaDB.lua`). If your guides were already migrated to global storage (`GuidelimeVanillaGlobalDB.lua`), you may need to adapt the script path
+- Starting guide mappings (race → guide) are not exported — add them manually to `init.lua` if needed
+- Guide names with special characters may produce awkward file names
